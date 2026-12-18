@@ -1,0 +1,11 @@
+# Research credits
+
+Hush Feather combines existing research systems with new visual scoring, weight compression, memory management and text editing. The visual front ends and text model started with pretrained weights.
+
+* [USR 2.0](https://github.com/ahaliassos/usr2) provides the high-resource Huge visual encoder, visual CTC head, decoder and vocabulary. We use the fine-tuned weights separately and remove unused audio components.
+* [FLARE](https://github.com/jxzhanggg/FLARE) provides the [Large visual model](https://huggingface.co/Anony94/FLARE-checkpoints). We use the fine-tuned transformer decoder and both lip and face feature extractors. We average three learned last-block updates before compression. The optional output projection learns from the distribution of scores on competing paths.
+* [RoBERTa Large](https://huggingface.co/FacebookAI/roberta-large) supplies context scores. [CMUdict](https://www.speech.cs.cmu.edu/cgi-bin/cmudict) supplies pronunciation information. [Chaplin](https://github.com/amanvirparhar/chaplin), [Auto-AVSR](https://github.com/mpc001/auto_avsr), [MediaPipe](https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker) and [YuNet](https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet) informed video preparation.
+* Meta’s [Seamless Interaction](https://github.com/facebookresearch/seamless_interaction) supplied recorded interactions for the supervised update and projection experiment, and separate evaluation sessions. License [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Changes include extracting visual crops and features, candidate scoring, partitioning and fitting. The release publishes measurements and fitted changes without distributing the recordings.
+* The 54-minute comparison combines 32 previously studied public video excerpts and 22 Seamless Interaction excerpts. [Evaluation details](METHOD.md) explain the overlap and the limits on reproduction. The [benchmark CSV](benchmarks.csv) contains anonymous edit counts. It does not contain video addresses, names, reference text or predictions.
+
+Please credit Hush Feather, Steven Hou, version 1.0.0, and the upstream work you use. Keep the [notices](NOTICE.md) and [model terms](MODEL-LICENSE.md) with the corresponding files.

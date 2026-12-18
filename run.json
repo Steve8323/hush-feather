@@ -1,0 +1,860 @@
+{
+  "hardware": "NVIDIA L4",
+  "evaluation": "54 previously studied one-minute English videos from YouTube and Seamless Interaction. Models received aligned lip and face crops at 25 fps without audio. The subjects spoke aloud. Intentional silent mouthing was not tested.",
+  "panels": "The 30 development minutes informed default selection. The 24 additional minutes use different speakers and sessions. Both panels were used in previous experiments. Style groups overlap the panel summaries.",
+  "scoring": "The denominator counts normalized reference words. WER is 100 times the sum of substitutions, deletions and insertions divided by that denominator. Positive paired differences mean more errors in the first system.",
+  "systems": {
+    "pocket_plus": "Pocket Plus, saved baseline",
+    "nano_5": "Nano 5, saved baseline",
+    "default": "Original output projection, standard editing",
+    "distilled": "Distilled output projection, standard editing",
+    "default_raw": "Original projection before editing",
+    "distilled_raw": "Distilled projection before editing",
+    "default_expanded": "Original projection, expanded alternatives",
+    "distilled_expanded": "Distilled projection, expanded alternatives"
+  },
+  "matched_input_minutes": 54,
+  "inference_archive": {
+    "scope": "Private evaluation build with both output projections. Excludes dependencies, video capture and tracking. These sizes describe the tested archive only.",
+    "zip_bytes": 966762624,
+    "model_directory_and_head_bytes": 966366164
+  },
+  "memory": {
+    "scope": "Maximum across paired passes, independent pilots and the packaged replay. Device memory includes all GPU users. Sampling can miss short spikes. Comparisons to Nano 5 use peak PyTorch allocation during inference.",
+    "peak_allocated_bytes": 2908073984,
+    "peak_reserved_bytes": 3424649216,
+    "peak_device_sampled_bytes": 3686137856,
+    "device_sample_period_ms": 25,
+    "nano_5_allocated_bytes": 10145971200,
+    "allocation_reduction_pct": 71.3376,
+    "pinned_encoder_bytes": 1117863936
+  },
+  "timing": {
+    "scope": "Warm times exclude model loading. All timings exclude video preparation. The first paired pass uses the distilled projection and saves intermediate states for the default arm, so its time differs from an independent default run. The second pass reuses the states and is excluded.",
+    "paired_first_pass_minutes": 54,
+    "paired_first_pass_median_seconds": 54.285012,
+    "nano_5_median_seconds": 46.834056,
+    "standalone_pilots": {
+      "default": {
+        "minutes": 3,
+        "warm_median_seconds": 55.49417,
+        "allocated_bytes": 2850919936,
+        "device_sampled_bytes": 3685613568
+      },
+      "distilled": {
+        "minutes": 3,
+        "warm_median_seconds": 53.073329,
+        "allocated_bytes": 2853991936,
+        "device_sampled_bytes": 3686137856
+      }
+    },
+    "offline_replay_scope": "One conversation minute, one fresh process per projection. Host RSS includes startup. Both processes reproduced the saved visual and edited outputs.",
+    "offline_replay": {
+      "default": {
+        "cold_seconds": 90.90739,
+        "warm_seconds": 53.082247,
+        "allocated_bytes": 2634589696,
+        "device_sampled_bytes": 3198418944,
+        "smi_peak_mib": 3051,
+        "smi_samples": 210,
+        "host_rss_high_water_bytes": 10433421312
+      },
+      "distilled": {
+        "cold_seconds": 88.266765,
+        "warm_seconds": 52.247512,
+        "allocated_bytes": 2637661696,
+        "device_sampled_bytes": 3198418944,
+        "smi_peak_mib": 3051,
+        "smi_samples": 204,
+        "host_rss_high_water_bytes": 10430894080
+      }
+    }
+  },
+  "bootstrap": {
+    "draws": 20000,
+    "seed": 181226,
+    "method": "Paired resampling with replacement of complete minutes within each panel and style. A fresh NumPy default_rng uses the same seed for each group. Intervals use the 2.5 and 97.5 percentiles of differences in word-weighted WER. They omit model selection uncertainty."
+  },
+  "groups": {
+    "development": {
+      "minutes": 30,
+      "words": 4665,
+      "totals": {
+        "pocket_plus": {
+          "substitutions": 408,
+          "deletions": 145,
+          "insertions": 127,
+          "errors": 680,
+          "wer_pct": 14.5766
+        },
+        "nano_5": {
+          "substitutions": 451,
+          "deletions": 151,
+          "insertions": 123,
+          "errors": 725,
+          "wer_pct": 15.5413
+        },
+        "default": {
+          "substitutions": 451,
+          "deletions": 151,
+          "insertions": 123,
+          "errors": 725,
+          "wer_pct": 15.5413
+        },
+        "distilled": {
+          "substitutions": 453,
+          "deletions": 152,
+          "insertions": 127,
+          "errors": 732,
+          "wer_pct": 15.6913
+        },
+        "default_raw": {
+          "substitutions": 483,
+          "deletions": 155,
+          "insertions": 136,
+          "errors": 774,
+          "wer_pct": 16.5916
+        },
+        "distilled_raw": {
+          "substitutions": 488,
+          "deletions": 150,
+          "insertions": 133,
+          "errors": 771,
+          "wer_pct": 16.5273
+        },
+        "default_expanded": {
+          "substitutions": 452,
+          "deletions": 151,
+          "insertions": 123,
+          "errors": 726,
+          "wer_pct": 15.5627
+        },
+        "distilled_expanded": {
+          "substitutions": 454,
+          "deletions": 152,
+          "insertions": 127,
+          "errors": 733,
+          "wer_pct": 15.7128
+        }
+      },
+      "paired": {
+        "default_vs_pocket_plus": {
+          "delta_errors": 45,
+          "points": 0.9646,
+          "wins": 8,
+          "ties": 3,
+          "losses": 19,
+          "ci95_points": [
+            0.3787,
+            1.5601
+          ]
+        },
+        "default_vs_nano_5": {
+          "delta_errors": 0,
+          "points": 0.0,
+          "wins": 0,
+          "ties": 30,
+          "losses": 0,
+          "ci95_points": [
+            0.0,
+            0.0
+          ]
+        },
+        "distilled_vs_default": {
+          "delta_errors": 7,
+          "points": 0.1501,
+          "wins": 4,
+          "ties": 18,
+          "losses": 8,
+          "ci95_points": [
+            -0.1308,
+            0.4366
+          ]
+        },
+        "distilled_vs_pocket_plus": {
+          "delta_errors": 52,
+          "points": 1.1147,
+          "wins": 7,
+          "ties": 6,
+          "losses": 17,
+          "ci95_points": [
+            0.4777,
+            1.7379
+          ]
+        },
+        "distilled_raw_vs_default_raw": {
+          "delta_errors": -3,
+          "points": -0.0643,
+          "wins": 6,
+          "ties": 18,
+          "losses": 6,
+          "ci95_points": [
+            -0.2785,
+            0.151
+          ]
+        },
+        "default_expanded_vs_default": {
+          "delta_errors": 1,
+          "points": 0.0214,
+          "wins": 0,
+          "ties": 29,
+          "losses": 1,
+          "ci95_points": [
+            0.0,
+            0.0657
+          ]
+        }
+      }
+    },
+    "additional": {
+      "minutes": 24,
+      "words": 3661,
+      "totals": {
+        "pocket_plus": {
+          "substitutions": 351,
+          "deletions": 153,
+          "insertions": 102,
+          "errors": 606,
+          "wer_pct": 16.5529
+        },
+        "nano_5": {
+          "substitutions": 369,
+          "deletions": 136,
+          "insertions": 110,
+          "errors": 615,
+          "wer_pct": 16.7987
+        },
+        "default": {
+          "substitutions": 369,
+          "deletions": 136,
+          "insertions": 110,
+          "errors": 615,
+          "wer_pct": 16.7987
+        },
+        "distilled": {
+          "substitutions": 356,
+          "deletions": 141,
+          "insertions": 122,
+          "errors": 619,
+          "wer_pct": 16.9079
+        },
+        "default_raw": {
+          "substitutions": 391,
+          "deletions": 143,
+          "insertions": 110,
+          "errors": 644,
+          "wer_pct": 17.5908
+        },
+        "distilled_raw": {
+          "substitutions": 383,
+          "deletions": 141,
+          "insertions": 112,
+          "errors": 636,
+          "wer_pct": 17.3723
+        },
+        "default_expanded": {
+          "substitutions": 367,
+          "deletions": 136,
+          "insertions": 110,
+          "errors": 613,
+          "wer_pct": 16.7441
+        },
+        "distilled_expanded": {
+          "substitutions": 354,
+          "deletions": 141,
+          "insertions": 122,
+          "errors": 617,
+          "wer_pct": 16.8533
+        }
+      },
+      "paired": {
+        "default_vs_pocket_plus": {
+          "delta_errors": 9,
+          "points": 0.2458,
+          "wins": 11,
+          "ties": 3,
+          "losses": 10,
+          "ci95_points": [
+            -0.4962,
+            1.171
+          ]
+        },
+        "default_vs_nano_5": {
+          "delta_errors": 0,
+          "points": 0.0,
+          "wins": 0,
+          "ties": 24,
+          "losses": 0,
+          "ci95_points": [
+            0.0,
+            0.0
+          ]
+        },
+        "distilled_vs_default": {
+          "delta_errors": 4,
+          "points": 0.1093,
+          "wins": 4,
+          "ties": 13,
+          "losses": 7,
+          "ci95_points": [
+            -0.221,
+            0.4135
+          ]
+        },
+        "distilled_vs_pocket_plus": {
+          "delta_errors": 13,
+          "points": 0.3551,
+          "wins": 11,
+          "ties": 5,
+          "losses": 8,
+          "ci95_points": [
+            -0.4794,
+            1.3825
+          ]
+        },
+        "distilled_raw_vs_default_raw": {
+          "delta_errors": -8,
+          "points": -0.2185,
+          "wins": 6,
+          "ties": 15,
+          "losses": 3,
+          "ci95_points": [
+            -0.4315,
+            0.0
+          ]
+        },
+        "default_expanded_vs_default": {
+          "delta_errors": -2,
+          "points": -0.0546,
+          "wins": 3,
+          "ties": 20,
+          "losses": 1,
+          "ci95_points": [
+            -0.1422,
+            0.0283
+          ]
+        }
+      }
+    },
+    "pooled": {
+      "minutes": 54,
+      "words": 8326,
+      "totals": {
+        "pocket_plus": {
+          "substitutions": 759,
+          "deletions": 298,
+          "insertions": 229,
+          "errors": 1286,
+          "wer_pct": 15.4456
+        },
+        "nano_5": {
+          "substitutions": 820,
+          "deletions": 287,
+          "insertions": 233,
+          "errors": 1340,
+          "wer_pct": 16.0942
+        },
+        "default": {
+          "substitutions": 820,
+          "deletions": 287,
+          "insertions": 233,
+          "errors": 1340,
+          "wer_pct": 16.0942
+        },
+        "distilled": {
+          "substitutions": 809,
+          "deletions": 293,
+          "insertions": 249,
+          "errors": 1351,
+          "wer_pct": 16.2263
+        },
+        "default_raw": {
+          "substitutions": 874,
+          "deletions": 298,
+          "insertions": 246,
+          "errors": 1418,
+          "wer_pct": 17.031
+        },
+        "distilled_raw": {
+          "substitutions": 871,
+          "deletions": 291,
+          "insertions": 245,
+          "errors": 1407,
+          "wer_pct": 16.8989
+        },
+        "default_expanded": {
+          "substitutions": 819,
+          "deletions": 287,
+          "insertions": 233,
+          "errors": 1339,
+          "wer_pct": 16.0822
+        },
+        "distilled_expanded": {
+          "substitutions": 808,
+          "deletions": 293,
+          "insertions": 249,
+          "errors": 1350,
+          "wer_pct": 16.2143
+        }
+      },
+      "paired": {
+        "default_vs_pocket_plus": {
+          "delta_errors": 54,
+          "points": 0.6486,
+          "wins": 19,
+          "ties": 6,
+          "losses": 29,
+          "ci95_points": [
+            0.1756,
+            1.1687
+          ]
+        },
+        "default_vs_nano_5": {
+          "delta_errors": 0,
+          "points": 0.0,
+          "wins": 0,
+          "ties": 54,
+          "losses": 0,
+          "ci95_points": [
+            0.0,
+            0.0
+          ]
+        },
+        "distilled_vs_default": {
+          "delta_errors": 11,
+          "points": 0.1321,
+          "wins": 8,
+          "ties": 31,
+          "losses": 15,
+          "ci95_points": [
+            -0.0832,
+            0.3433
+          ]
+        },
+        "distilled_vs_pocket_plus": {
+          "delta_errors": 65,
+          "points": 0.7807,
+          "wins": 18,
+          "ties": 11,
+          "losses": 25,
+          "ci95_points": [
+            0.2602,
+            1.3517
+          ]
+        },
+        "distilled_raw_vs_default_raw": {
+          "delta_errors": -11,
+          "points": -0.1321,
+          "wins": 12,
+          "ties": 33,
+          "losses": 9,
+          "ci95_points": [
+            -0.2857,
+            0.0241
+          ]
+        },
+        "default_expanded_vs_default": {
+          "delta_errors": -1,
+          "points": -0.012,
+          "wins": 3,
+          "ties": 49,
+          "losses": 2,
+          "ci95_points": [
+            -0.0598,
+            0.036
+          ]
+        }
+      }
+    },
+    "addresses": {
+      "minutes": 16,
+      "words": 2366,
+      "totals": {
+        "pocket_plus": {
+          "substitutions": 119,
+          "deletions": 34,
+          "insertions": 40,
+          "errors": 193,
+          "wer_pct": 8.1572
+        },
+        "nano_5": {
+          "substitutions": 128,
+          "deletions": 34,
+          "insertions": 37,
+          "errors": 199,
+          "wer_pct": 8.4108
+        },
+        "default": {
+          "substitutions": 128,
+          "deletions": 34,
+          "insertions": 37,
+          "errors": 199,
+          "wer_pct": 8.4108
+        },
+        "distilled": {
+          "substitutions": 129,
+          "deletions": 34,
+          "insertions": 37,
+          "errors": 200,
+          "wer_pct": 8.4531
+        },
+        "default_raw": {
+          "substitutions": 152,
+          "deletions": 33,
+          "insertions": 39,
+          "errors": 224,
+          "wer_pct": 9.4675
+        },
+        "distilled_raw": {
+          "substitutions": 155,
+          "deletions": 33,
+          "insertions": 39,
+          "errors": 227,
+          "wer_pct": 9.5943
+        },
+        "default_expanded": {
+          "substitutions": 128,
+          "deletions": 34,
+          "insertions": 37,
+          "errors": 199,
+          "wer_pct": 8.4108
+        },
+        "distilled_expanded": {
+          "substitutions": 130,
+          "deletions": 34,
+          "insertions": 37,
+          "errors": 201,
+          "wer_pct": 8.4954
+        }
+      },
+      "paired": {
+        "default_vs_pocket_plus": {
+          "delta_errors": 6,
+          "points": 0.2536,
+          "wins": 8,
+          "ties": 2,
+          "losses": 6,
+          "ci95_points": [
+            -0.3618,
+            0.8902
+          ]
+        },
+        "default_vs_nano_5": {
+          "delta_errors": 0,
+          "points": 0.0,
+          "wins": 0,
+          "ties": 16,
+          "losses": 0,
+          "ci95_points": [
+            0.0,
+            0.0
+          ]
+        },
+        "distilled_vs_default": {
+          "delta_errors": 1,
+          "points": 0.0423,
+          "wins": 1,
+          "ties": 13,
+          "losses": 2,
+          "ci95_points": [
+            -0.086,
+            0.1815
+          ]
+        },
+        "distilled_vs_pocket_plus": {
+          "delta_errors": 7,
+          "points": 0.2959,
+          "wins": 7,
+          "ties": 4,
+          "losses": 5,
+          "ci95_points": [
+            -0.2815,
+            0.9095
+          ]
+        },
+        "distilled_raw_vs_default_raw": {
+          "delta_errors": 3,
+          "points": 0.1268,
+          "wins": 0,
+          "ties": 13,
+          "losses": 3,
+          "ci95_points": [
+            0.0,
+            0.2603
+          ]
+        },
+        "default_expanded_vs_default": {
+          "delta_errors": 0,
+          "points": 0.0,
+          "wins": 1,
+          "ties": 14,
+          "losses": 1,
+          "ci95_points": [
+            -0.0909,
+            0.1228
+          ]
+        }
+      }
+    },
+    "monologues": {
+      "minutes": 16,
+      "words": 2686,
+      "totals": {
+        "pocket_plus": {
+          "substitutions": 192,
+          "deletions": 65,
+          "insertions": 64,
+          "errors": 321,
+          "wer_pct": 11.9509
+        },
+        "nano_5": {
+          "substitutions": 212,
+          "deletions": 66,
+          "insertions": 65,
+          "errors": 343,
+          "wer_pct": 12.7699
+        },
+        "default": {
+          "substitutions": 211,
+          "deletions": 67,
+          "insertions": 65,
+          "errors": 343,
+          "wer_pct": 12.7699
+        },
+        "distilled": {
+          "substitutions": 212,
+          "deletions": 66,
+          "insertions": 66,
+          "errors": 344,
+          "wer_pct": 12.8071
+        },
+        "default_raw": {
+          "substitutions": 231,
+          "deletions": 67,
+          "insertions": 63,
+          "errors": 361,
+          "wer_pct": 13.4401
+        },
+        "distilled_raw": {
+          "substitutions": 230,
+          "deletions": 68,
+          "insertions": 63,
+          "errors": 361,
+          "wer_pct": 13.4401
+        },
+        "default_expanded": {
+          "substitutions": 209,
+          "deletions": 67,
+          "insertions": 65,
+          "errors": 341,
+          "wer_pct": 12.6955
+        },
+        "distilled_expanded": {
+          "substitutions": 210,
+          "deletions": 66,
+          "insertions": 66,
+          "errors": 342,
+          "wer_pct": 12.7327
+        }
+      },
+      "paired": {
+        "default_vs_pocket_plus": {
+          "delta_errors": 22,
+          "points": 0.8191,
+          "wins": 3,
+          "ties": 3,
+          "losses": 10,
+          "ci95_points": [
+            0.1897,
+            1.4381
+          ]
+        },
+        "default_vs_nano_5": {
+          "delta_errors": 0,
+          "points": 0.0,
+          "wins": 0,
+          "ties": 16,
+          "losses": 0,
+          "ci95_points": [
+            0.0,
+            0.0
+          ]
+        },
+        "distilled_vs_default": {
+          "delta_errors": 1,
+          "points": 0.0372,
+          "wins": 1,
+          "ties": 12,
+          "losses": 3,
+          "ci95_points": [
+            -0.1914,
+            0.1987
+          ]
+        },
+        "distilled_vs_pocket_plus": {
+          "delta_errors": 23,
+          "points": 0.8563,
+          "wins": 3,
+          "ties": 4,
+          "losses": 9,
+          "ci95_points": [
+            0.161,
+            1.5317
+          ]
+        },
+        "distilled_raw_vs_default_raw": {
+          "delta_errors": 0,
+          "points": 0.0,
+          "wins": 2,
+          "ties": 12,
+          "losses": 2,
+          "ci95_points": [
+            -0.1523,
+            0.1478
+          ]
+        },
+        "default_expanded_vs_default": {
+          "delta_errors": -2,
+          "points": -0.0745,
+          "wins": 2,
+          "ties": 14,
+          "losses": 0,
+          "ci95_points": [
+            -0.155,
+            0.0
+          ]
+        }
+      }
+    },
+    "conversations": {
+      "minutes": 22,
+      "words": 3274,
+      "totals": {
+        "pocket_plus": {
+          "substitutions": 448,
+          "deletions": 199,
+          "insertions": 125,
+          "errors": 772,
+          "wer_pct": 23.5797
+        },
+        "nano_5": {
+          "substitutions": 480,
+          "deletions": 187,
+          "insertions": 131,
+          "errors": 798,
+          "wer_pct": 24.3739
+        },
+        "default": {
+          "substitutions": 481,
+          "deletions": 186,
+          "insertions": 131,
+          "errors": 798,
+          "wer_pct": 24.3739
+        },
+        "distilled": {
+          "substitutions": 468,
+          "deletions": 193,
+          "insertions": 146,
+          "errors": 807,
+          "wer_pct": 24.6487
+        },
+        "default_raw": {
+          "substitutions": 491,
+          "deletions": 198,
+          "insertions": 144,
+          "errors": 833,
+          "wer_pct": 25.4429
+        },
+        "distilled_raw": {
+          "substitutions": 486,
+          "deletions": 190,
+          "insertions": 143,
+          "errors": 819,
+          "wer_pct": 25.0153
+        },
+        "default_expanded": {
+          "substitutions": 482,
+          "deletions": 186,
+          "insertions": 131,
+          "errors": 799,
+          "wer_pct": 24.4044
+        },
+        "distilled_expanded": {
+          "substitutions": 468,
+          "deletions": 193,
+          "insertions": 146,
+          "errors": 807,
+          "wer_pct": 24.6487
+        }
+      },
+      "paired": {
+        "default_vs_pocket_plus": {
+          "delta_errors": 26,
+          "points": 0.7941,
+          "wins": 8,
+          "ties": 1,
+          "losses": 13,
+          "ci95_points": [
+            -0.1815,
+            1.9429
+          ]
+        },
+        "default_vs_nano_5": {
+          "delta_errors": 0,
+          "points": 0.0,
+          "wins": 0,
+          "ties": 22,
+          "losses": 0,
+          "ci95_points": [
+            0.0,
+            0.0
+          ]
+        },
+        "distilled_vs_default": {
+          "delta_errors": 9,
+          "points": 0.2749,
+          "wins": 6,
+          "ties": 6,
+          "losses": 10,
+          "ci95_points": [
+            -0.2432,
+            0.7803
+          ]
+        },
+        "distilled_vs_pocket_plus": {
+          "delta_errors": 35,
+          "points": 1.069,
+          "wins": 8,
+          "ties": 3,
+          "losses": 11,
+          "ci95_points": [
+            -0.0573,
+            2.3385
+          ]
+        },
+        "distilled_raw_vs_default_raw": {
+          "delta_errors": -14,
+          "points": -0.4276,
+          "wins": 10,
+          "ties": 8,
+          "losses": 4,
+          "ci95_points": [
+            -0.7736,
+            -0.0661
+          ]
+        },
+        "default_expanded_vs_default": {
+          "delta_errors": 1,
+          "points": 0.0305,
+          "wins": 0,
+          "ties": 21,
+          "losses": 1,
+          "ci95_points": [
+            0.0,
+            0.0919
+          ]
+        }
+      }
+    }
+  }
+}

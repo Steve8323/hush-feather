@@ -1,0 +1,15 @@
+# Install a CUDA build of torch and torchvision first. See BASE.md.
+torch==2.14.1
+torchvision==0.29.2
+numpy
+scipy
+six
+rapidfuzz
+setuptools<82
+sentencepiece
+requests
+transformers==4.57.3
+huggingface-hub==0.36.0
+tokenizers==0.22.1
+safetensors>=0.5.3
+zstandard==0.25.0
